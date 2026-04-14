@@ -18,7 +18,9 @@ export async function POST(request) {
       role: msg.role === 'bot' ? 'assistant' : 'user',
       content: msg.content
     }));
-    const API_KEY = '2405a5a1-970b-4bbb-8b86-5fa35a12d722'
+     // 从环境变量读取
+    const API_KEY = process.env.API_KEY;
+    const MODEL_ID = process.env.MODEL_ID;
    const res = await fetch(
       "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
       {
@@ -28,7 +30,7 @@ export async function POST(request) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          model: "doubao-seed-2-0-code-preview-260215",
+          model: MODEL_ID,
           messages: formattedMessages,
           stream: true,
         }),
